@@ -177,6 +177,25 @@ h2 .serif{text-transform:none;font-size:.9em;color:var(--red)}
 .honor b{display:block;font-weight:600;font-size:17px;margin-bottom:4px}
 .honor span{font-size:14.5px;color:var(--muted)}
 
+
+.mini-link{display:inline-block;margin-top:16px;font-size:13px;font-weight:600;letter-spacing:.5px;color:var(--red);border-bottom:1px solid transparent;transition:.2s}
+a.mini-link:hover,.link-tile:hover .mini-link{border-color:var(--red)}
+.edu-card .cred{font-size:12px;margin-top:6px;letter-spacing:.5px}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:64px}
+.tile{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;padding:32px;background:var(--bg2);transition:border-color .3s,transform .3s}
+.tile:hover{border-color:rgba(229,56,59,.5)}
+.link-tile:hover{transform:translateY(-4px)}
+.tile-yr{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--red);font-weight:600}
+.tile h3{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.12;margin:14px 0 10px}
+.tile p{font-size:14.5px;color:var(--muted);flex:1}
+.tile .mini-link{margin-top:auto;padding-top:18px;align-self:flex-start}
+.vol-list{margin-top:64px;border-top:1px solid var(--line)}
+.vol{display:grid;grid-template-columns:170px 1fr;gap:24px;padding:30px 0;border-bottom:1px solid var(--line)}
+.vol .when{font-size:13px;color:var(--muted);padding-top:6px}
+.vol h3{font-family:var(--display);font-weight:400;font-size:clamp(22px,2.6vw,32px);text-transform:uppercase;line-height:1}
+.vol .org{display:block;font-family:var(--serif);font-style:italic;font-size:20px;color:var(--muted);margin:6px 0 10px}
+.vol p{color:#c7c4bf;font-size:15.5px;max-width:760px}
+
 /* OFF THE CLOCK */
 .otc{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:64px}
 .otc-card{position:relative;aspect-ratio:3/4;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,#151515,#0a0a0a);padding:26px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;transition:transform .35s}
@@ -214,6 +233,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   .project:nth-child(even) .viz{order:0}
   .viz{min-height:280px}
   .otc{grid-template-columns:1fr 1fr}
+  .cards3{grid-template-columns:1fr}
+  .vol{grid-template-columns:1fr;gap:8px}
   .job summary{grid-template-columns:1fr 40px;gap:6px 16px}
   .job .when{grid-column:1}
   .job .role{grid-column:1}
@@ -255,7 +276,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <div class="wrap">
       <div class="hero-grid">
         <div class="rv">
-          <div class="status"><span class="dot"></span>Now: Insurance Product Analyst at Authentic Insurance</div>
+          <div class="status"><span class="dot"></span>Current: Insurance Product Analyst at Authentic Insurance</div>
           <h1 class="headline"><span class="l1">Building <em>insurance products</em></span> <br>where every rule <br>has to <em>add up.</em></h1>
           <p class="hero-sub">I help build and test <b>P&amp;C insurance products</b> at Authentic Insurance.<br><b class="punch">Every rule verified. Every rate checked. Every form right.</b></p>
         </div>
@@ -309,7 +330,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       <div class="now-grid">
         <div class="now-item rv"><span class="n">01</span><h3>Configuring P&amp;C products</h3><p>Modifying codebase configurations, mapping insurance-specific codes and implementing product business rules in VS Code.</p></div>
         <div class="now-item rv"><span class="n">02</span><h3>Validating rating engines</h3><p>Testing premium calculations, rating logic and business rules, and tracking down discrepancies.</p></div>
-        <div class="now-item rv"><span class="n">03</span><h3>Forms &amp; endorsements</h3><p>Implementing and testing policy forms, conditional switches and state-specific rules, as part of a 14-month training program.</p></div>
+        <div class="now-item rv"><span class="n">03</span><h3>Forms &amp; endorsements</h3><p>Implementing and testing policy forms, conditional switches and state-specific rules.</p></div>
       </div>
     </div>
   </section>
@@ -321,7 +342,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       <h2 class="rv">Where I've <span class="serif">worked</span></h2>
       <div class="jobs">
         <details class="job rv" open>
-          <summary><span class="when">Oct 2026 — Present</span><span class="role">Insurance Product Analyst<span class="now-pill">NOW</span></span><span class="co">Authentic Insurance</span><span class="plus">+</span></summary>
+          <summary><span class="when">Oct 2026 — Present</span><span class="role">Insurance Product Analyst<span class="now-pill">CURRENT</span></span><span class="co">Authentic Insurance</span><span class="plus">+</span></summary>
           <div class="job-body"><p class="loc">Dayton, OH</p><ul>
             <li>Support the technical development and implementation of P&amp;C insurance products: codebase configuration, insurance code mapping and business rules.</li>
             <li>Functionally test and validate rating engines, verifying premium calculations and rating logic and helping troubleshoot discrepancies.</li>
@@ -428,19 +449,87 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <!-- EDUCATION -->
   <section id="education" style="padding-top:40px">
     <div class="wrap">
-      <div class="label rv">Education &amp; honors</div>
+      <div class="label rv">Education</div>
       <h2 class="rv">The <span class="serif">foundation</span></h2>
       <div class="edu">
         <div class="edu-card rv">
           <div class="gpa">3.86</div>
           <h3>MBA, Business Analytics</h3>
-          <p>New York Institute of Technology · Manhattan, NY<br>Sept 2023 – May 2025 · Graduated with distinction</p>
+          <p>New York Institute of Technology · Manhattan, NY<br>Sep 2023 – May 2025 · Graduated with distinction</p>
+          <a class="mini-link" href="https://cediploma.nyit.edu/validate.html" target="_blank" rel="noopener">Verify diploma ↗</a>
+          <p class="cred">CeDiD: 25X2-P5OE-MBYA</p>
         </div>
         <div class="edu-card rv">
-          <div class="honor"><span class="yr">2025</span><div><b>Beta Gamma Sigma</b><span>Inducted into the international honor society for the top 20% of AACSB-accredited business students.</span></div></div>
-          <div class="honor"><span class="yr">2025</span><div><b>MBA with Distinction</b><span>New York Institute of Technology.</span></div></div>
-          <div class="honor"><span class="yr">NYIT</span><div><b>Emory Case Competition</b><span>Represented NYIT at the Emory Morningside Global Health Case Competition.</span></div></div>
+          <div class="gpa">3.20</div>
+          <h3>Bachelor of Engineering, Electronics &amp; Communication</h3>
+          <p>St. Joseph's College of Engineering · India<br>Aug 2018 – Jun 2022</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECOGNITION -->
+  <section id="recognition" style="padding-top:40px">
+    <div class="wrap">
+      <div class="label rv">Honors</div>
+      <h2 class="rv"><span class="serif">Recognition</span></h2>
+      <div class="cards3">
+        <div class="tile rv">
+          <span class="tile-yr">2025</span>
+          <h3>Beta Gamma Sigma</h3>
+          <p>Inducted into the international honor society for the top 20% of AACSB-accredited business students.</p>
+        </div>
+        <div class="tile rv">
+          <span class="tile-yr">2025</span>
+          <h3>MBA with Distinction</h3>
+          <p>New York Institute of Technology, Business Analytics.</p>
+          <a class="mini-link" href="https://cediploma.nyit.edu/validate.html" target="_blank" rel="noopener">Verify credential ↗</a>
+        </div>
+        <div class="tile rv">
+          <span class="tile-yr">Mar 2024</span>
+          <h3>Emory Morningside Global Health Case Competition</h3>
+          <p>One of six NYIT students competing against teams from 31 universities across six continents, on the case "Tackling India's Twindemic: Accelerating Integrated Diabetes Mellitus-Tuberculosis Care to End TB."</p>
+          <a class="mini-link" href="https://nyit.meritpages.com/stories/Mathivadhana-Parthasarathy-Participates-in-Global-Health-Competition/130344129" target="_blank" rel="noopener">Read the story ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATES -->
+  <section id="certificates" style="padding-top:40px">
+    <div class="wrap">
+      <div class="label rv">Certificates</div>
+      <h2 class="rv">Always <span class="serif">learning</span></h2>
+      <div class="cards3">
+        <a class="tile link-tile rv" href="https://www.coursera.org/account/accomplishments/verify/1GJGPVIFMWSS" target="_blank" rel="noopener">
+          <span class="tile-yr">Jan 2025 · Coursera</span>
+          <h3>Business Analysis &amp; Process Management</h3>
+          <span class="mini-link">View credential ↗</span>
+        </a>
+        <a class="tile link-tile rv" href="https://portal.bloombergforeducation.com/certificates/5ybuQonkqfTgMHEvWQkUQkTP" target="_blank" rel="noopener">
+          <span class="tile-yr">Apr 2024 · Bloomberg</span>
+          <h3>Bloomberg Market Concepts</h3>
+          <span class="mini-link">View credential ↗</span>
+        </a>
+        <a class="tile link-tile rv" href="https://portal.bloombergforeducation.com/certificates/47behf5fxmKyZazWKzMx5qAJ" target="_blank" rel="noopener">
+          <span class="tile-yr">Mar 2024 · Bloomberg</span>
+          <h3>Bloomberg Finance Fundamentals</h3>
+          <span class="mini-link">View credential ↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GIVING BACK -->
+  <section id="giving" style="padding-top:40px">
+    <div class="wrap">
+      <div class="label rv">Volunteering</div>
+      <h2 class="rv">Giving <span class="serif">back</span></h2>
+      <div class="vol-list">
+        <div class="vol rv"><span class="when">Dec 2023</span><div><h3>Logistics Coordinator</h3><span class="org">The Dinner Table Documentary</span><p>Helped run a student-led conference on innovation and community impact, supporting 200+ participants; the event earned 95% participant satisfaction.</p></div></div>
+        <div class="vol rv"><span class="when">Oct 2023</span><div><h3>Volunteer</h3><span class="org">National Urban Technology Center (Urban Tech) · New York City</span><p>Supported Urban Tech's 28th Anniversary Gala at 48 Wall Street, helping with guest coordination, logistics and on-site operations for a nonprofit focused on bridging the digital divide.</p></div></div>
+        <div class="vol rv"><span class="when">2022 — 2023</span><div><h3>Outreach Event Volunteer</h3><span class="org">Cognizant</span><p>Volunteered at company-sponsored drives at local shelters, homes, farms and schools, helping 250+ people in need, and supported onboarding for large events.</p></div></div>
+        <div class="vol rv"><span class="when">2014 — 2023</span><div><h3>Student Volunteer</h3><span class="org">Student Sea Turtle Conservation Network</span><p>Night patrols on nesting beaches to protect endangered olive ridley sea turtles, moving vulnerable nests to hatcheries, and leading awareness campaigns and beach cleanups for schools and local communities.</p></div></div>
       </div>
     </div>
   </section>
@@ -474,7 +563,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   </section>
 </main>
 
-<footer><div class="wrap"><span>© <span id="yr"></span> Mathi Vadhana Parthasarathy</span><span>Built in Dayton, Ohio</span></div></footer>
+<footer><div class="wrap"><span>© <span id="yr"></span> Mathi Vadhana Parthasarathy</span></div></footer>
 
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
