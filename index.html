@@ -227,6 +227,9 @@ a.mini-link:hover,.link-tile:hover .mini-link{border-color:var(--red)}
 @media (pointer:coarse){.cur-dot,.cur-ring{display:none}}
 
 
+.copy-btn{background:transparent;color:var(--text);font-family:inherit;cursor:pointer}
+.copy-btn.copied{border-color:var(--red);color:var(--red)}
+
 /* OFF THE CLOCK */
 .otc{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:32px}
 .otc-card{position:relative;aspect-ratio:4/5;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,#151515,#0a0a0a);padding:26px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;transition:transform .35s}
@@ -596,6 +599,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       <p class="rv">Whether it's a role, a project, or just a hello, my inbox is always open. I'd love to hear from you.</p>
       <div class="btns rv">
         <a class="btn solid" href="mailto:pmathivadhana@gmail.com">pmathivadhana@gmail.com</a>
+        <button class="btn copy-btn" type="button" data-copy="pmathivadhana@gmail.com" aria-label="Copy email address">Copy email</button>
         <a class="btn" href="https://www.linkedin.com/in/mathivadhanap/" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a class="btn" href="assets/Mathi_Vadhana_Resume.pdf" download>Résumé ↓</a>
       </div>
@@ -666,6 +670,13 @@ document.querySelectorAll('section[id]').forEach(s=>so.observe(s));
   document.addEventListener('mouseover',e=>{ring.classList.toggle('hover',!!e.target.closest('a,button,summary'))});
 })();
 
+</script>
+<script>
+document.querySelectorAll('.copy-btn').forEach(b=>b.addEventListener('click',async()=>{
+  const t=b.dataset.copy, label=b.textContent;
+  try{await navigator.clipboard.writeText(t)}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(_){}ta.remove()}
+  b.textContent='Copied ✓';b.classList.add('copied');setTimeout(()=>{b.textContent=label;b.classList.remove('copied')},1800);
+}));
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
